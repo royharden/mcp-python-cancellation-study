@@ -10,7 +10,7 @@ pinned SDK snapshot and inspect its private dispatcher for the pending count.
 
 Use Python 3.11+, pip, and Git from this checkout. Obtain a local checkout of the
 [MCP Python SDK at the studied commit](https://github.com/modelcontextprotocol/python-sdk/tree/d7845c073a2b9ba5ab2817ecf93d3e45ef24cd14).
-Run the preparation command with that checkout's path. It exports the pinned
+Run the preparation command with that checkout's path. It exports the build files from the pinned
 Git tree and installs the SDK, bundled types, and test dependencies into
 local ignored directories. A first setup can fetch public build dependencies.
 The archive's package version metadata is set to the original study's

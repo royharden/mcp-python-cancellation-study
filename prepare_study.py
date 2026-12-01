@@ -32,7 +32,7 @@ def setup(upstream):
 
     archive_root.mkdir()
     with TemporaryFile() as archive:
-        git("archive", "--format=zip", PIN, stdout=archive)
+        git("archive", "--format=zip", PIN, "--", "src", "README.md", "LICENSE", "pyproject.toml", stdout=archive)
         archive.seek(0)
         with ZipFile(archive) as zipped:
             for name in zipped.namelist():
@@ -46,7 +46,7 @@ def setup(upstream):
         [
             sys.executable, "-m", "pip", "--isolated", "install",
             "--index-url", "https://pypi.org/simple", "--disable-pip-version-check",
-            "--target", str(dependencies),
+            "--no-compile", "--target", str(dependencies),
             str(archive_root), str(archive_root / "src/mcp-types"), "pytest==9.2.0",
         ],
         env=env,
